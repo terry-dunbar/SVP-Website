@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strategic Value Partners | Value-Led Growth for Accountants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #2c3e50;
+      --navy-dark: #1e2d3d;
+      --navy-deeper: #152030;
+      --gold: #d4af37;
+      --gold-light: #e8c84a;
+      --gold-muted: #b8952e;
+      --white: #ffffff;
+      --off-white: #f8f6f1;
+      --gray: #8a9ab0;
+      --light-gray: #e8edf3;
+      --text-body: #3a4a5c;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy-deeper);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0 40px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(21, 32, 48, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .nav-logo-top {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--gold) !important;
+      color: var(--navy-deeper) !important;
+      padding: 10px 22px;
+      border-radius: 2px;
+      font-weight: 700 !important;
+      font-size: 13px !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-light) !important;
+      transform: translateY(-1px);
+    }
+
+    .nav-mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-mobile-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    #home {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 40px 80px;
+      background: linear-gradient(160deg, var(--navy-deeper) 0%, #1a2d42 50%, var(--navy-dark) 100%);
+      overflow: hidden;
+    }
+
+    #home::after {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(212,175,55,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #home::before {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(44,62,80,0.4) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.2s forwards;
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 6.5vw, 78px);
+      font-weight: 900;
+      line-height: 1.08;
+      color: var(--white);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.35s forwards;
+    }
+
+    .hero-h1 .gold { color: var(--gold); }
+    .hero-h1 em { font-style: italic; color: rgba(255,255,255,0.7); }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.7;
+      margin-bottom: 52px;
+      max-width: 620px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.5s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.65s forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--navy-deeper);
+      border: none;
+      border-radius: 3px;
+      padding: 17px 32px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-arrow { font-size: 18px; transition: transform 0.2s; }
+    .btn-primary:hover .btn-arrow { transform: translateX(4px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 3px;
+      padding: 16px 28px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ─── STAT STRIP ─── */
+    .stat-strip {
+      background: var(--navy-dark);
+      border-top: 1px solid rgba(212,175,55,0.15);
+      border-bottom: 1px solid rgba(212,175,55,0.15);
+      padding: 40px 40px;
+    }
+
+    .stat-strip-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.5;
+      font-weight: 300;
+    }
+
+    /* ─── SECTIONS ─── */
+    .section {
+      padding: 100px 40px;
+      position: relative;
+    }
+
+    .section-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .section-title .gold { color: var(--gold); }
+
+    .section-body {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      max-width: 640px;
+    }
+
+    /* ─── PROBLEM SECTION ─── */
+    #problem { background: var(--navy-deeper); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      margin-top: 60px;
+    }
+
+    .pain-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pain-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 24px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-left: 3px solid var(--gold);
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+
+    .pain-item:hover { background: rgba(212,175,55,0.05); }
+
+    .pain-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+
+    .pain-text {
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+
+    .pain-text strong { color: var(--white); font-weight: 600; }
+
+    .insight-card {
+      background: rgba(212,175,55,0.06);
+      border: 1px solid rgba(212,175,55,0.25);
+      border-radius: 4px;
+      padding: 40px;
+      position: sticky;
+      top: 100px;
+    }
+
+    .insight-card-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .insight-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .insight-card p {
+      font-size: 15px;
+      color: var(--gray);
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 16px;
+    }
+
+    .insight-card p strong { color: var(--white); font-weight: 500; }
+
+    .divider {
+      width: 40px;
+      height: 2px;
+      background: var(--gold);
+      margin: 24px 0;
+      opacity: 0.6;
+    }
+
+    /* ─── EQUATION ─── */
+    .equation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin: 40px 0;
+    }
+
+    .eq-item {
+      padding: 28px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .eq-item.bad-firm {
+      background: rgba(212,175,55,0.08);
+      border: 1px solid rgba(212,175,55,0.2);
+    }
+
+    .eq-item.good {
+      background: rgba(129, 199, 132, 0.08);
+      border: 1px solid rgba(129,199,132,0.25);
+    }
+
+    .eq-item.bad-client {
+      background: rgba(229,115,115,0.06);
+      border: 1px solid rgba(229,115,115,0.2);
+    }
+
+    .eq-formula {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .eq-item.bad-firm .eq-formula { color: var(--gold); }
+    .eq-item.good .eq-formula { color: #81c784; }
+    .eq-item.bad-client .eq-formula { color: #e57373; }
+
+    .eq-result {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .eq-item.bad-firm .eq-result { color: var(--gold); }
+    .eq-item.good .eq-result { color: #81c784; }
+    .eq-item.bad-client .eq-result { color: #e57373; }
+
+    .eq-desc {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    /* ─── PROGRAM / CURRICULUM ─── */
+    #program { background: var(--navy-dark); }
+
+    .curriculum-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      margin-bottom: 64px;
+    }
+
+    .program-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 2px;
+    }
+
+    .meta-icon {
+      font-size: 18px;
+      width: 36px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 3px;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .weeks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .week-card {
+      padding: 28px 28px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.2s, border-color 0.2s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .week-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--gold);
+      transition: height 0.3s ease;
+    }
+
+    .week-card:hover::before { height: 100%; }
+    .week-card:hover { background: rgba(212,175,55,0.04); border-color: rgba(212,175,55,0.15); }
+
+    .week-num {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .week-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .week-desc {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    .week-stage {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      background: rgba(212,175,55,0.1);
+      border: 1px solid rgba(212,175,55,0.2);
+      color: var(--gold);
+      border-radius: 2px;
+    }
+
+    /* ─── VRF FRAMEWORK ─── */
+    #framework { background: var(--navy-deeper); }
+
+    .vrf-stages {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin: 60px 0;
+      border: 1px solid rgba(212,175,55,0.2);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .vrf-stage {
+      padding: 36px 28px;
+      border-right: 1px solid rgba(212,175,55,0.15);
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .vrf-stage:last-child { border-right: none; }
+    .vrf-stage:hover { background: rgba(212,175,55,0.04); }
+
+    .vrf-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: rgba(212,175,55,0.12);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .vrf-word {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .vrf-desc {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    .framework-explainer {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 60px;
+      align-items: start;
+      margin-top: 60px;
+    }
+
+    .differentiators {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .diff-item {
+      display: flex;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .diff-item:last-child { border-bottom: none; }
+
+    .diff-check {
+      width: 28px;
+      height: 28px;
+      background: rgba(212,175,55,0.1);
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .diff-content h4 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .diff-content p {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    .competitor-table {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .ct-header {
+      padding: 16px 20px;
+      background: rgba(212,175,55,0.08);
+      border-bottom: 1px solid rgba(212,175,55,0.15);
+    }
+
+    .ct-header span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .ct-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+    }
+
+    .ct-cell {
+      padding: 14px 16px;
+      font-size: 12px;
+      border-right: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      line-height: 1.4;
+    }
+
+    .ct-cell:last-child { border-right: none; }
+    .ct-cell.header { font-weight: 700; font-size: 11px; letter-spacing: 0.05em; color: var(--gray); text-transform: uppercase; }
+    .ct-cell.them { color: rgba(255,255,255,0.35); }
+    .ct-cell.us { color: var(--gold); font-weight: 500; }
+
+    /* ─── PRICING ─── */
+    #pricing { background: var(--off-white); color: var(--text-body); }
+    #pricing .section-label { color: var(--gold-muted); }
+    #pricing .section-label::before { background: var(--gold-muted); }
+    #pricing .section-title { color: var(--navy); }
+    #pricing .section-body { color: #6b7a8d; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .price-card {
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: 4px;
+      padding: 36px 32px;
+      position: relative;
+      box-shadow: 0 2px 16px rgba(44,62,80,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .price-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(44,62,80,0.12); }
+
+    .price-card.featured {
+      border-color: var(--gold);
+      border-width: 2px;
+    }
+
+    .price-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--navy-deeper);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .price-type {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-muted);
+      margin-bottom: 10px;
+    }
+
+    .price-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .price-desc {
+      font-size: 14px;
+      color: #8a9ab0;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .price-amount {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .price-currency {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .price-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .price-period {
+      font-size: 14px;
+      color: #8a9ab0;
+      margin-bottom: 28px;
+    }
+
+    .price-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-body);
+      line-height: 1.4;
+    }
+
+    .price-features li::before {
+      content: '◆';
+      font-size: 7px;
+      color: var(--gold-muted);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary-dark {
+      display: block;
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 3px;
+      padding: 15px 24px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-primary-dark:hover { background: var(--navy-dark); }
+
+    .btn-primary-gold {
+      display: block;
+      width: 100%;
+      background: var(--gold);
+      color: var(--navy-deeper);
+      border: none;
+      border-radius: 3px;
+      padding: 15px 24px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-primary-gold:hover { background: var(--gold-light); }
+
+    .roi-banner {
+      margin-top: 48px;
+      padding: 32px 40px;
+      background: var(--navy);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .roi-text h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .roi-text p {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    .roi-number {
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .roi-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .roi-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      padding: 100px 40px;
+      background: var(--navy-dark);
+      border-top: 1px solid rgba(212,175,55,0.1);
+    }
+
+    .about-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: rgba(212,175,55,0.08);
+      border: 2px solid rgba(212,175,55,0.25);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      max-width: 280px;
+    }
+
+    .about-photo-icon { font-size: 48px; opacity: 0.4; }
+
+    .about-credentials {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .credential-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(212,175,55,0.08);
+      border: 1px solid rgba(212,175,55,0.2);
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
+    .about-text .section-title { font-size: clamp(26px, 3.5vw, 38px); }
+
+    .about-text p {
+      font-size: 16px;
+      color: var(--gray);
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    .about-text p strong { color: var(--white); font-weight: 500; }
+
+    .about-quote {
+      margin: 36px 0;
+      padding: 28px 32px;
+      border-left: 3px solid var(--gold);
+      background: rgba(212,175,55,0.05);
+    }
+
+    .about-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--white) !important;
+      line-height: 1.5;
+      margin-bottom: 0 !important;
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { background: var(--navy-deeper); padding: 100px 40px; }
+
+    .testimonials-inner { max-width: 960px; margin: 0 auto; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .testimonial-card {
+      padding: 36px 32px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 3px;
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 80px;
+      color: var(--gold);
+      opacity: 0.15;
+      position: absolute;
+      top: 10px;
+      left: 24px;
+      line-height: 1;
+    }
+
+    .testimonial-placeholder {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 0 20px;
+      gap: 8px;
+    }
+
+    .placeholder-line {
+      height: 10px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 2px;
+    }
+
+    .placeholder-line.short { width: 70%; }
+    .placeholder-line.shorter { width: 50%; }
+
+    .testimonial-attr {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .attr-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(212,175,55,0.12);
+      border: 1px solid rgba(212,175,55,0.2);
+      flex-shrink: 0;
+    }
+
+    .attr-name {
+      height: 11px;
+      width: 130px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 2px;
+      margin-bottom: 7px;
+    }
+
+    .attr-role {
+      height: 9px;
+      width: 90px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 2px;
+    }
+
+    .placeholder-note {
+      font-size: 10px;
+      color: rgba(255,255,255,0.18);
+      text-align: center;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    /* ─── LEAD MAGNET / CTA ─── */
+    #audit {
+      padding: 100px 40px;
+      background: var(--navy-dark);
+      border-top: 1px solid rgba(212,175,55,0.1);
+    }
+
+    .audit-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .audit-text .section-title { font-size: clamp(28px, 3.5vw, 42px); }
+
+    .audit-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .audit-bullet {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.5;
+    }
+
+    .audit-bullet-num {
+      width: 26px;
+      height: 26px;
+      background: rgba(212,175,55,0.12);
+      border: 1px solid rgba(212,175,55,0.25);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .audit-form-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(212,175,55,0.2);
+      border-radius: 4px;
+      padding: 44px 40px;
+      backdrop-filter: blur(8px);
+    }
+
+    .audit-form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .audit-form-sub {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 8px;
+    }
+
+    .form-group input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 3px;
+      padding: 14px 18px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-group input::placeholder { color: rgba(255,255,255,0.22); }
+    .form-group input:focus { border-color: var(--gold); background: rgba(212,175,55,0.04); }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--gold);
+      color: var(--navy-deeper);
+      border: none;
+      border-radius: 3px;
+      padding: 17px 24px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    .form-privacy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ─── BOTTOM CTA ─── */
+    .bottom-cta {
+      padding: 120px 40px;
+      background: linear-gradient(160deg, var(--navy-dark) 0%, var(--navy-deeper) 100%);
+      border-top: 1px solid rgba(212,175,55,0.15);
+      text-align: center;
+    }
+
+    .bottom-cta-inner { max-width: 640px; margin: 0 auto; }
+
+    .bottom-cta .section-label { justify-content: center; margin-bottom: 20px; }
+    .bottom-cta .section-label::before { display: none; }
+
+    .bottom-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .bottom-cta h2 .gold { color: var(--gold); }
+
+    .bottom-cta p {
+      font-size: 18px;
+      color: var(--gray);
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 44px;
+    }
+
+    .bottom-cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .bottom-cta-actions .btn-primary { font-size: 17px; padding: 20px 44px; }
+
+    .bottom-note {
+      font-size: 13px;
+      color: rgba(255,255,255,0.25);
+      margin-top: 8px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 48px 40px 32px;
+      background: var(--navy-deeper);
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .footer-brand-tagline {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .footer-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.7;
+    }
+
+    .footer-col-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.18);
+      line-height: 1.6;
+    }
+
+    .footer-trademarks {
+      font-size: 11px;
+      color: rgba(255,255,255,0.15);
+      text-align: right;
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── COHORT BANNER ─── */
+    .cohort-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 48px;
+      padding: 12px 20px;
+      background: rgba(212,175,55,0.08);
+      border: 1px solid rgba(212,175,55,0.2);
+      border-radius: 3px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.8s forwards;
+    }
+
+    .cohort-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #81c784;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .cohort-text {
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    .cohort-text strong { color: var(--gold); font-weight: 600; }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--navy-dark);
+        padding: 24px 20px;
+        border-bottom: 1px solid rgba(212,175,55,0.15);
+        gap: 20px;
+      }
+      .nav-mobile-toggle { display: flex; }
+      #home { padding: 100px 20px 60px; }
+      .section { padding: 64px 20px; }
+      .two-col { grid-template-columns: 1fr; gap: 40px; }
+      .curriculum-header { grid-template-columns: 1fr; gap: 40px; }
+      .weeks-grid { grid-template-columns: 1fr; }
+      .vrf-stages { grid-template-columns: 1fr 1fr; }
+      .framework-explainer { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .about-inner { grid-template-columns: 1fr; gap: 40px; }
+      .about-photo { max-width: 200px; }
+      .audit-inner { grid-template-columns: 1fr; gap: 48px; }
+      .stat-strip { padding: 32px 20px; }
+      .stat-strip-inner { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .roi-banner { flex-direction: column; text-align: center; }
+      .equation-grid { grid-template-columns: 1fr; }
+      #about { padding: 64px 20px; }
+      #audit { padding: 64px 20px; }
+      #testimonials { padding: 64px 20px; }
+      .bottom-cta { padding: 80px 20px; }
+      footer { padding: 40px 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════ NAV ══════ -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <div class="nav-logo-top">Strategic Value Partners</div>
+      <div class="nav-logo-sub">Value-Led Growth for Accountants</div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#problem">The Problem</a></li>
+      <li><a href="#program">The Program</a></li>
+      <li><a href="#framework">Framework</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#audit" class="nav-cta">Free Audit →</a></li>
+    </ul>
+    <div class="nav-mobile-toggle" id="mobileToggle" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ══════ HERO ══════ -->
+  <section id="home">
+    <div class="hero-inner">
+      <div class="eyebrow">Strategic Value Partners &nbsp;·&nbsp; Value Science for Accountants</div>
+      <h1 class="hero-h1">
+        Stop Leaving<br>
+        <span class="gold">20–30% of Your Fees</span><br>
+        <em>on the Table</em>
+      </h1>
+      <p class="hero-sub">
+        Most accounting firm partners pre-discount before the client says a word.
+        The Value Recognition Framework™ eliminates Fee Anxiety™ permanently — through
+        a systematic, discipline-specific methodology built for analytical professionals.
+      </p>
+      <div class="cohort-banner">
+        <div class="cohort-dot"></div>
+        <div class="cohort-text"><strong>Cohort 1 Now Enrolling</strong> — Starting March 2026 · 12–15 places available</div>
+      </div>
+      <div class="hero-actions">
+        <a href="#program" class="btn-primary">Explore the Program <span class="btn-arrow">→</span></a>
+        <a href="#audit" class="btn-ghost">Get Free Value Gap Audit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ STAT STRIP ══════ -->
+  <div class="stat-strip">
+    <div class="stat-strip-inner">
+      <div class="stat-item reveal">
+        <div class="stat-number">20–30%</div>
+        <div class="stat-label">Average pre-discount rate<br>before clients push back</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Accounting firms coached<br>across UK, US &amp; Canada</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number">100:1</div>
+        <div class="stat-label">Conservative ROI ratio<br>over a typical career</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number">30 yrs</div>
+        <div class="stat-label">Specialised experience in<br>accounting value communication</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ PROBLEM ══════ -->
+  <section id="problem" class="section">
+    <div class="section-inner">
+      <div class="section-label reveal">The Problem</div>
+      <h2 class="section-title reveal">
+        You already know you should charge more.<br>
+        <span class="gold">Something is stopping you.</span>
+      </h2>
+      <p class="section-body reveal">
+        It's not lack of expertise. It's not poor client relationships. It's not even a
+        price-sensitive market. It's called <strong style="color:var(--white)">Fee Anxiety™</strong> — and it exists because
+        most accountants have never received discipline-specific training in how to recognise
+        and articulate value in live client dialogue.
+      </p>
+
+      <div class="two-col" style="margin-top:60px;">
+        <div class="pain-list">
+          <div class="pain-item reveal">
+            <div class="pain-icon">📉</div>
+            <div class="pain-text">
+              <strong>You reduce your fee before the client sees it.</strong>
+              Not because they asked. Not because the market demands it. Because
+              something in your head says it's too high.
+            </div>
+          </div>
+          <div class="pain-item reveal">
+            <div class="pain-icon">📞</div>
+            <div class="pain-text">
+              <strong>You give expert advice without recording it.</strong>
+              Twenty minutes here. Thirty there. By month-end you've given away
+              hours of specialist thinking for free.
+            </div>
+          </div>
+          <div class="pain-item reveal">
+            <div class="pain-icon">🔄</div>
+            <div class="pain-text">
+              <strong>Scope creep chips away at every engagement.</strong>
+              Clients ask for a little more. You say yes. The margin
+              on the job quietly disappears.
+            </div>
+          </div>
+          <div class="pain-item reveal">
+            <div class="pain-icon">💬</div>
+            <div class="pain-text">
+              <strong>"You're too expensive" derails the conversation.</strong>
+              You know the work is worth what you're charging.
+              But the language to prove it isn't there when you need it.
+            </div>
+          </div>
+          <div class="pain-item reveal">
+            <div class="pain-icon">📊</div>
+            <div class="pain-text">
+              <strong>Advisory services stay underpriced.</strong>
+              You deliver enormous strategic value but position it at
+              compliance rates. Clients don't see the difference — yet.
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-card reveal">
+          <div class="insight-card-label">The Root Cause</div>
+          <h3>This isn't a sales problem.<br>It's a training gap.</h3>
+          <p>
+            Generic sales training was designed for extroverted personalities selling
+            tangible products. It feels wrong to accountants because <strong>it is wrong for accountants.</strong>
+          </p>
+          <div class="divider"></div>
+          <p>
+            Analytical, detail-oriented professionals need a different approach — one
+            that matches their personality and addresses the unique challenge of selling
+            intangible professional services.
+          </p>
+          <p>
+            <strong>Fee Anxiety™ is NOT caused by lack of expertise, lack of care, or poor
+            client relationships.</strong> It exists because of a gap in discipline-specific training.
+          </p>
+
+          <div class="equation-grid" style="margin-top:32px;">
+            <div class="eq-item bad-firm">
+              <div class="eq-formula">V &gt; P</div>
+              <div class="eq-result">Firm Unhappy</div>
+              <div class="eq-desc">Revenue loss, team demotivation, resentment</div>
+            </div>
+            <div class="eq-item good">
+              <div class="eq-formula">V = P</div>
+              <div class="eq-result">Both Satisfied ✓</div>
+              <div class="eq-desc">Healthy relationship, referrals, expansion</div>
+            </div>
+            <div class="eq-item bad-client">
+              <div class="eq-formula">P &gt; V</div>
+              <div class="eq-result">Client Unhappy</div>
+              <div class="eq-desc">Fee pushback, scope creep, churn</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ PROGRAM ══════ -->
+  <section id="program" class="section">
+    <div class="section-inner">
+      <div class="curriculum-header">
+        <div>
+          <div class="section-label reveal">The Program</div>
+          <h2 class="section-title reveal">
+            Value-Led Growth<br>
+            <span class="gold">for Accountants</span>
+          </h2>
+          <p class="section-body reveal">
+            An 8-week cohort-based online program. Pre-recorded videos, written exercises,
+            anonymised peer review, and live group coaching — built to transform behaviour,
+            not just inform it.
+          </p>
+          <p class="section-body reveal" style="margin-top:0;">
+            Skills are built through deliberate practice with accountability.
+            That's the difference between knowing what to do and actually doing it confidently.
+          </p>
+        </div>
+        <div class="program-meta reveal">
+          <div class="meta-item">
+            <div class="meta-icon">📅</div>
+            <div>
+              <div class="meta-label">Duration</div>
+              <div class="meta-value">8 Weeks · Mid-March to Early May 2026</div>
+            </div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-icon">⏱</div>
+            <div>
+              <div class="meta-label">Time Commitment</div>
+              <div class="meta-value">2.5–3 hours per week</div>
+            </div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-icon">👥</div>
+            <div>
+              <div class="meta-label">Cohort Size</div>
+              <div class="meta-value">15–20 Participants (Mixed Firms)</div>
+            </div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-icon">📡</div>
+            <div>
+              <div class="meta-label">Live Sessions</div>
+              <div class="meta-value">Tuesdays 12pm ET / 5pm London (Recorded)</div>
+            </div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-icon">🖥</div>
+            <div>
+              <div class="meta-label">Platform</div>
+              <div class="meta-value">GoHighLevel + Zoom</div>
+            </div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-icon">🌍</div>
+            <div>
+              <div class="meta-label">Who It's For</div>
+              <div class="meta-value">Partners & Senior Managers, 5–50 person firms, US & Canada</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label reveal" style="margin-bottom:24px;">8-Week Curriculum</div>
+      <div class="weeks-grid">
+        <div class="week-card reveal">
+          <div class="week-num">Week 1</div>
+          <div class="week-title">The Commercial Value Gap™</div>
+          <div class="week-desc">Understanding the problem; the Fee-Value Equality principle and why it matters for every client interaction.</div>
+          <span class="week-stage">Understand</span>
+        </div>
+        <div class="week-card reveal">
+          <div class="week-num">Week 2</div>
+          <div class="week-title">Value Recognition Fundamentals</div>
+          <div class="week-desc">The nature of value; the different types of value accountants deliver, and why clients fail to perceive them.</div>
+          <span class="week-stage">Understand</span>
+        </div>
+        <div class="week-card reveal">
+          <div class="week-num">Week 3</div>
+          <div class="week-title">Identifying Your Value</div>
+          <div class="week-desc">Personal value audit; service-specific value mapping. Most accountants struggle here — this is where it changes.</div>
+          <span class="week-stage">Identify</span>
+        </div>
+        <div class="week-card reveal">
+          <div class="week-num">Week 4</div>
+          <div class="week-title">Value Articulation Skills</div>
+          <div class="week-desc">Features vs. benefits; eliminating value-diminishing language ("that's easy", "only takes an hour").</div>
+          <span class="week-stage">Articulate</span>
+        </div>
+        <div class="week-card reveal">
+          <div class="week-num">Week 5</div>
+          <div class="week-title">Scoping Conversations</div>
+          <div class="week-desc">Value anchoring before pricing; how to handle fee discussions with confidence rather than anxiety.</div>
+          <span class="week-stage">Practice</span>
+        </div>
+        <div class="week-card reveal">
+          <div class="week-num">Week 6</div>
+          <div class="week-title">Ongoing Value Communication</div>
+          <div class="week-desc">Reinforcing value throughout engagements; creating natural upsell opportunities without being pushy.</div>
+          <span class="week-stage">Practice</span>
+        </div>
+        <div class="week-card reveal">
+          <div class="week-num">Week 7</div>
+          <div class="week-title">Integration &amp; Practice</div>
+          <div class="week-desc">Combining scoping and ongoing value communication; handling objections with the full VRF™ toolkit.</div>
+          <span class="week-stage">Practice</span>
+        </div>
+        <div class="week-card reveal">
+          <div class="week-num">Week 8</div>
+          <div class="week-title">Implementation Planning</div>
+          <div class="week-desc">Your 90-day action plan and accountability structures. This is where the program becomes permanent change.</div>
+          <span class="week-stage">Application</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ FRAMEWORK ══════ -->
+  <section id="framework" class="section">
+    <div class="section-inner">
+      <div class="section-label reveal">The Methodology</div>
+      <h2 class="section-title reveal">
+        The Value Recognition<br>
+        <span class="gold">Framework™ (VRF™)</span>
+      </h2>
+      <p class="section-body reveal">
+        Four progressive stages. Each builds on the last.
+        Together they create permanent, confident fee conversations.
+      </p>
+
+      <div class="vrf-stages reveal">
+        <div class="vrf-stage">
+          <div class="vrf-num">01</div>
+          <div class="vrf-word">Understand</div>
+          <div class="vrf-desc">Value fundamentals and all its nuances — why it's not subjective, why clients fail to see it, and why that's fixable.</div>
+        </div>
+        <div class="vrf-stage">
+          <div class="vrf-num">02</div>
+          <div class="vrf-word">Identify</div>
+          <div class="vrf-desc">Recognise the specific value you deliver. Most accountants struggle here — they underestimate what they actually provide.</div>
+        </div>
+        <div class="vrf-stage">
+          <div class="vrf-num">03</div>
+          <div class="vrf-word">Articulate</div>
+          <div class="vrf-desc">Communicate features and benefits confidently; eliminate the diminishing language patterns that quietly undermine your fees.</div>
+        </div>
+        <div class="vrf-stage">
+          <div class="vrf-num">04</div>
+          <div class="vrf-word">Practice</div>
+          <div class="vrf-desc">Apply skills in live client dialogue — scoping conversations, ongoing engagements, objection handling.</div>
+        </div>
+      </div>
+
+      <div class="framework-explainer">
+        <div>
+          <div class="section-label reveal" style="margin-top:20px;">Why This Is Different</div>
+          <div class="differentiators">
+            <div class="diff-item reveal">
+              <div class="diff-check">◆</div>
+              <div class="diff-content">
+                <h4>Built for Accountant Personalities</h4>
+                <p>Not adapted from generic sales training. Designed from the ground up for analytical, detail-oriented professionals selling intangible services.</p>
+              </div>
+            </div>
+            <div class="diff-item reveal">
+              <div class="diff-check">◆</div>
+              <div class="diff-content">
+                <h4>Addresses Root Cause, Not Symptoms</h4>
+                <p>Targets the Fee Anxiety™ driving pre-discounting — not the surface behaviours that are merely symptoms of it.</p>
+              </div>
+            </div>
+            <div class="diff-item reveal">
+              <div class="diff-check">◆</div>
+              <div class="diff-content">
+                <h4>Transformation Over Information</h4>
+                <p>Industry CPE delivers information. This program builds skills through deliberate practice and peer accountability.</p>
+              </div>
+            </div>
+            <div class="diff-item reveal">
+              <div class="diff-check">◆</div>
+              <div class="diff-content">
+                <h4>Cohort Accountability</h4>
+                <p>85–90% programme completion versus 5–10% for self-paced courses. The structure makes the difference.</p>
+              </div>
+            </div>
+            <div class="diff-item reveal">
+              <div class="diff-check">◆</div>
+              <div class="diff-content">
+                <h4>Lifetime Skill, Not One-Time Learning</h4>
+                <p>Every client conversation for the rest of your career improves. The ROI compounds for decades.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="competitor-table reveal">
+          <div class="ct-header">
+            <span>How We Compare</span>
+          </div>
+          <div class="ct-row">
+            <div class="ct-cell header"></div>
+            <div class="ct-cell header">Others</div>
+            <div class="ct-cell header">VRF™</div>
+          </div>
+          <div class="ct-row">
+            <div class="ct-cell" style="color:var(--gray)">Accountant-specific</div>
+            <div class="ct-cell them">Generic adapt.</div>
+            <div class="ct-cell us">Built for it</div>
+          </div>
+          <div class="ct-row">
+            <div class="ct-cell" style="color:var(--gray)">Root cause focus</div>
+            <div class="ct-cell them">Tactics only</div>
+            <div class="ct-cell us">Fee Anxiety™</div>
+          </div>
+          <div class="ct-row">
+            <div class="ct-cell" style="color:var(--gray)">Learning method</div>
+            <div class="ct-cell them">Lecture / CPE</div>
+            <div class="ct-cell us">Practice + peer</div>
+          </div>
+          <div class="ct-row">
+            <div class="ct-cell" style="color:var(--gray)">Completion rate</div>
+            <div class="ct-cell them">5–10%</div>
+            <div class="ct-cell us">85–90%</div>
+          </div>
+          <div class="ct-row">
+            <div class="ct-cell" style="color:var(--gray)">Intangible services</div>
+            <div class="ct-cell them">Not addressed</div>
+            <div class="ct-cell us">Core focus</div>
+          </div>
+          <div class="ct-row">
+            <div class="ct-cell" style="color:var(--gray)">Personality match</div>
+            <div class="ct-cell them">Extrovert model</div>
+            <div class="ct-cell us">Analytical first</div>
+          </div>
+          <div class="ct-row" style="border-bottom:none">
+            <div class="ct-cell" style="color:var(--gray);border-bottom:none">Lifetime ROI</div>
+            <div class="ct-cell them" style="border-bottom:none">Low</div>
+            <div class="ct-cell us" style="border-bottom:none">100:1+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ PRICING ══════ -->
+  <section id="pricing" class="section" style="background:var(--off-white);color:var(--text-body)">
+    <div class="section-inner">
+      <div class="section-label reveal" style="color:var(--gold-muted)">
+        <span style="display:block;width:24px;height:1px;background:var(--gold-muted)"></span>
+        Investment
+      </div>
+      <h2 class="section-title reveal" style="color:var(--navy)">
+        Enrolment Pricing<br>
+        <span class="gold">Founding Member Cohort</span>
+      </h2>
+      <p class="section-body reveal" style="color:#6b7a8d">
+        Cohorts 1–3 (2026) are priced at launch rates with Founding Member benefits.
+        January 2027: price increases to $2,997 as testimonials and case studies accumulate.
+      </p>
+
+      <div class="pricing-grid">
+        <div class="price-card reveal">
+          <div class="price-type">Individual</div>
+          <div class="price-name">Solo Enrolment</div>
+          <div class="price-desc">Single participant from any firm. Test the framework before bringing your team.</div>
+          <div class="price-amount">
+            <span class="price-currency">$</span>
+            <span class="price-num">2,497</span>
+          </div>
+          <div class="price-period">per person</div>
+          <ul class="price-features">
+            <li>Full 8-week programme access</li>
+            <li>All video lessons + written exercises</li>
+            <li>Weekly peer review process</li>
+            <li>8 live coaching sessions (recorded)</li>
+            <li>Workbooks, cheat sheets, templates</li>
+            <li>Founding Member lifetime update access</li>
+          </ul>
+          <a href="#audit" class="btn-primary-dark">Enrol Now</a>
+        </div>
+
+        <div class="price-card featured reveal">
+          <div class="price-badge">Most Popular</div>
+          <div class="price-type">Team of 2–4</div>
+          <div class="price-name">Firm Team</div>
+          <div class="price-desc">Bring 2–4 people from the same firm. Team discount applied automatically.</div>
+          <div class="price-amount">
+            <span class="price-currency">$</span>
+            <span class="price-num">1,997</span>
+          </div>
+          <div class="price-period">per person (4-person team) · from $2,197pp for 2</div>
+          <ul class="price-features">
+            <li>Everything in Individual</li>
+            <li>12–20% team discount (size-dependent)</li>
+            <li>Shared firm context in peer review</li>
+            <li>Coordinated 90-day implementation</li>
+            <li>Priority access to future masterclasses</li>
+            <li>Founding Member recognition</li>
+          </ul>
+          <a href="#audit" class="btn-primary-gold">Enrol Your Team</a>
+        </div>
+
+        <div class="price-card reveal">
+          <div class="price-type">Payment Plan</div>
+          <div class="price-name">Spread the Investment</div>
+          <div class="price-desc">Individual enrolment only. Three monthly instalments with a small time-value premium.</div>
+          <div class="price-amount">
+            <span class="price-currency">3 ×</span>
+            <span class="price-num" style="font-size:38px">$899</span>
+          </div>
+          <div class="price-period">= $2,697 total</div>
+          <ul class="price-features">
+            <li>Everything in Individual</li>
+            <li>First payment on enrolment</li>
+            <li>Remaining payments monthly</li>
+            <li>Founding Member access</li>
+            <li>No hidden fees</li>
+          </ul>
+          <a href="#audit" class="btn-primary-dark">Enrol on Plan</a>
+        </div>
+      </div>
+
+      <div class="roi-banner reveal">
+        <div class="roi-text">
+          <h4>The ROI Case in Plain Language</h4>
+          <p>If the programme helps you avoid pre-discounting on just 2–3 engagements, it pays for itself. Typical firms recover $30,000–$50,000 in Year 1 alone. Over a career, the value compounds to $300,000–$500,000 in additional earnings. That makes $2,497 a 100:1 investment at minimum.</p>
+        </div>
+        <div class="roi-number">
+          <div class="roi-num">100:1</div>
+          <div class="roi-label">Conservative Career ROI</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ ABOUT ══════ -->
+  <section id="about">
+    <div class="about-inner">
+      <div>
+        <div class="about-photo">
+          <div class="about-photo-icon">👤</div>
+          <div style="font-size:11px;opacity:0.4;letter-spacing:0.1em">Add Photo Here</div>
+        </div>
+        <div class="about-credentials">
+          <div class="credential-badge">◆ Big Four Alumni</div>
+          <div class="credential-badge">◆ 30+ Years' Experience</div>
+          <div class="credential-badge">◆ 50+ Firms Coached</div>
+          <div class="credential-badge">◆ UK · US · Canada</div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <div class="section-label reveal">About</div>
+        <h2 class="section-title reveal">
+          I've spent 30 years watching accountants<br>
+          <span class="gold">give away their value.</span>
+        </h2>
+
+        <p class="reveal">
+          I started working with one of the Big Four on a specific project — helping them
+          take a new service to market. The project was particularly successful and I was
+          quickly swamped with requests from other departments.
+        </p>
+
+        <div class="about-quote reveal">
+          <p>"Accountants are brilliant at delivering value, but struggle to communicate it. Not because they lack expertise — but because they've never been trained to."</p>
+        </div>
+
+        <p class="reveal">
+          Over three decades, I've worked with 50+ firms — from Big Four practices to
+          mid-tier firms across the UK, US, and Canada. And I've developed a framework
+          that eliminates Fee Anxiety™ by addressing the root cause:
+          <strong>the mismatch between accountant personalities and generic sales techniques.</strong>
+        </p>
+
+        <p class="reveal">
+          I don't teach generic sales tactics. I teach value communication designed
+          specifically for analytical, detail-oriented professionals who deal with
+          intangible services. <strong>This is the training that should have existed
+          all along.</strong>
+        </p>
+
+        <p class="reveal" style="font-size:14px;color:rgba(255,255,255,0.35);">
+          Originally from Harrogate, now based in Northumberland. Background includes
+          Big Four consulting and 30+ years in accounting practice development.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ TESTIMONIALS ══════ -->
+  <section id="testimonials">
+    <div class="testimonials-inner">
+      <div class="section-label reveal" style="justify-content:center">Social Proof</div>
+      <h2 class="section-title reveal" style="text-align:center">
+        What partners say after<br>working with the framework
+      </h2>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-placeholder">
+            <div class="placeholder-lines">
+              <div class="placeholder-line"></div>
+              <div class="placeholder-line"></div>
+              <div class="placeholder-line short"></div>
+              <div class="placeholder-line"></div>
+              <div class="placeholder-line shorter"></div>
+            </div>
+            <div class="placeholder-note">Testimonial Placeholder</div>
+          </div>
+          <div class="testimonial-attr">
+            <div class="attr-avatar"></div>
+            <div>
+              <div class="attr-name"></div>
+              <div class="attr-role"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="testimonial-placeholder">
+            <div class="placeholder-lines">
+              <div class="placeholder-line"></div>
+              <div class="placeholder-line short"></div>
+              <div class="placeholder-line"></div>
+              <div class="placeholder-line"></div>
+              <div class="placeholder-line shorter"></div>
+            </div>
+            <div class="placeholder-note">Testimonial Placeholder</div>
+          </div>
+          <div class="testimonial-attr">
+            <div class="attr-avatar"></div>
+            <div>
+              <div class="attr-name"></div>
+              <div class="attr-role"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="testimonial-placeholder">
+            <div class="placeholder-lines">
+              <div class="placeholder-line"></div>
+              <div class="placeholder-line"></div>
+              <div class="placeholder-line short"></div>
+              <div class="placeholder-line shorter"></div>
+            </div>
+            <div class="placeholder-note">Testimonial Placeholder</div>
+          </div>
+          <div class="testimonial-attr">
+            <div class="attr-avatar"></div>
+            <div>
+              <div class="attr-name"></div>
+              <div class="attr-role"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="testimonial-placeholder">
+            <div class="placeholder-lines">
+              <div class="placeholder-line"></div>
+              <div class="placeholder-line short"></div>
+              <div class="placeholder-line"></div>
+              <div class="placeholder-line"></div>
+              <div class="placeholder-line shorter"></div>
+            </div>
+            <div class="placeholder-note">Testimonial Placeholder</div>
+          </div>
+          <div class="testimonial-attr">
+            <div class="attr-avatar"></div>
+            <div>
+              <div class="attr-name"></div>
+              <div class="attr-role"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ FREE AUDIT ══════ -->
+  <section id="audit">
+    <div class="audit-inner">
+      <div class="audit-text">
+        <div class="section-label reveal">Free Resource</div>
+        <h2 class="section-title reveal">
+          The 5-Minute<br>
+          <span class="gold">Commercial Value Gap™ Audit</span>
+        </h2>
+        <p class="section-body reveal">
+          Find out exactly where your practice is leaking revenue — and a rough
+          calculation of what it's costing you annually. No fluff. Clear numbers.
+        </p>
+        <div class="audit-bullets">
+          <div class="audit-bullet reveal">
+            <div class="audit-bullet-num">1</div>
+            Baseline your current revenue and estimate your pre-discount rate across engagements
+          </div>
+          <div class="audit-bullet reveal">
+            <div class="audit-bullet-num">2</div>
+            Identify how often and how deeply you reduce fees before clients see them
+          </div>
+          <div class="audit-bullet reveal">
+            <div class="audit-bullet-num">3</div>
+            A checklist of the six most common Fee Anxiety™ behaviours — how many apply?
+          </div>
+          <div class="audit-bullet reveal">
+            <div class="audit-bullet-num">4</div>
+            Assess whether you can clearly articulate the value your last engagement delivered
+          </div>
+          <div class="audit-bullet reveal">
+            <div class="audit-bullet-num">5</div>
+            Calculate your estimated annual Commercial Value Gap™ across all four discount types
+          </div>
+        </div>
+      </div>
+
+      <div class="audit-form-card reveal">
+        <div class="audit-form-title">Get the Free Audit</div>
+        <div class="audit-form-sub">Instant access. No spam. Unsubscribe anytime.</div>
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Your first name" name="first_name">
+        </div>
+        <div class="form-group">
+          <label>Work Email</label>
+          <input type="email" placeholder="partner@yourfirm.com" name="email">
+        </div>
+        <div class="form-group">
+          <label>Firm Name <span style="color:rgba(255,255,255,0.25);font-weight:300">(optional)</span></label>
+          <input type="text" placeholder="Your firm name" name="firm_name">
+        </div>
+        <button class="btn-submit" type="button" onclick="handleSubmit(this)">
+          Send Me the Audit <span class="btn-arrow">→</span>
+        </button>
+        <div class="form-privacy">🔒 Your details are never shared or sold.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ BOTTOM CTA ══════ -->
+  <div class="bottom-cta">
+    <div class="bottom-cta-inner">
+      <div class="section-label reveal">Cohort 1 · March 2026</div>
+      <h2 class="reveal">
+        Ready to close your<br>
+        <span class="gold">Commercial Value Gap™?</span>
+      </h2>
+      <p class="reveal">
+        12–15 places. Founding Member pricing. The 8-week programme that
+        gives you the language and confidence to charge what you're actually worth.
+      </p>
+      <div class="bottom-cta-actions reveal">
+        <a href="#pricing" class="btn-primary" style="font-size:17px;padding:20px 44px;">
+          View Enrolment Options <span class="btn-arrow">→</span>
+        </a>
+        <div class="bottom-note">Or download the free Audit first — no obligation</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ FOOTER ══════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">Strategic Value Partners</div>
+          <div class="footer-brand-tagline">Value-Led Growth for Accountants</div>
+          <p class="footer-desc">
+            Eliminating Fee Anxiety™ and closing the Commercial Value Gap™ for
+            accounting firm partners in the US, Canada, and UK. 30+ years of
+            discipline-specific expertise. Not generic sales training.
+          </p>
+        </div>
+        <div>
+          <div class="footer-col-title">Programme</div>
+          <ul class="footer-links">
+            <li><a href="#problem">The Problem</a></li>
+            <li><a href="#program">8-Week Programme</a></li>
+            <li><a href="#framework">The VRF™ Framework</a></li>
+            <li><a href="#pricing">Pricing & Enrolment</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Resources</div>
+          <ul class="footer-links">
+            <li><a href="#audit">Free Value Gap Audit</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#">YouTube Channel</a></li>
+            <li><a href="#">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Strategic Value Partners. All rights reserved.</p>
+        <p class="footer-trademarks">
+          Commercial Value Gap™, Fee Anxiety™, Value Recognition Framework™ and Fee-Value Equality™<br>
+          are trademarks of Strategic Value Partners.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => { entry.target.classList.add('visible'); }, 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Nav scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 60) {
+        nav.style.background = 'rgba(21,32,48,0.98)';
+      } else {
+        nav.style.background = 'rgba(21,32,48,0.92)';
+      }
+    });
+
+    // Mobile nav
+    function toggleNav() {
+      const links = document.getElementById('navLinks');
+      links.classList.toggle('open');
+    }
+
+    // Smooth close nav on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    // Form submission
+    function handleSubmit(btn) {
+      const section = btn.closest('section, div');
+      const emailInput = section ? section.querySelector('input[type="email"]') : null;
+      const nameInput = section ? section.querySelector('input[name="first_name"]') : null;
+      if (!emailInput || !emailInput.value) {
+        emailInput && (emailInput.style.borderColor = 'rgba(229,115,115,0.6)');
+        return;
+      }
+      // Connect to GoHighLevel webhook here
+      // fetch('https://YOUR-GHL-WEBHOOK-URL', { method: 'POST', ... })
+      console.log('Form submitted — connect to GoHighLevel webhook');
+      btn.textContent = '✓ Check your inbox!';
+      btn.style.background = '#81c784';
+      btn.style.color = '#fff';
+    }
+  </script>
+</body>
+</html>
